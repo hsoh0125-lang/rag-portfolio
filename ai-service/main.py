@@ -1,10 +1,9 @@
 import anthropic
-from dotenv import load_dotenv
+import psycopg
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-load_dotenv()
-client = anthropic.Anthropic()
+from rag import answer
 
 app = FastAPI()
 
@@ -22,12 +21,16 @@ def hello():
 @app.post("/ask")
 def ask(request: AskRequest):
     try:
-        message = client.messages.create(
-            model="claude-haiku-5-5",
-            max_tokens=300,
-            messages=[{"role": "user", "content": request.question}],
-        )
+        text, rows = answer(request.question)
     except anthropic.APIError as e:
         print("LLM 오류:", type(e).__name__, getattr(e, "status_code", None), getattr(e, "message", ""))
         raise HTTPException(status_code=502, detail="LLM 호출에 실패했어요")
-    return {"answer": message.content[0].text}
+    except psycopg.Error as e:
+        print("DB 오류:", type(e).__name__)
+        raise HTTPException(status_code=503, detail="검색 DB에 연결하지 못했어요")
+
+    sources = [
+        {"chunk_index": r[0], "score": round(float(r[2]), 4), "content": r[1]}
+        for r in rows
+    ]
+    return {"answer": text, "sources": sources}
