@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from rag import answer
+from ingest import ingest_text
 
 app = FastAPI()
 
@@ -34,3 +35,19 @@ def ask(request: AskRequest):
         for r in rows
     ]
     return {"answer": text, "sources": sources}
+
+
+class IngestRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    source: str = Field(min_length=1, max_length=200)
+    text: str = Field(min_length=1, max_length=50000)
+
+
+@app.post("/ingest")
+def ingest(request: IngestRequest):
+    try:
+        count = ingest_text(request.source, request.text)
+    except psycopg.Error as e:
+        print("DB 오류:", type(e).__name__)
+        raise HTTPException(status_code=503, detail="DB에 저장하지 못했어요")
+    return {"source": request.source, "chunks": count}
