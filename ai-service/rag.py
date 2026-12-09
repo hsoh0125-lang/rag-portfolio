@@ -26,7 +26,7 @@ def retrieve(question):
     ) as conn:
         register_vector(conn)
         return conn.execute(
-            "SELECT chunk_index, content, 1 - (embedding <=> %s) AS score "
+            "SELECT chunk_index, content, 1 - (embedding <=> %s) AS score, source "
             "FROM document_chunks "
             "ORDER BY embedding <=> %s "
             "LIMIT %s",
@@ -39,7 +39,7 @@ def answer(question):
     if not rows:
         return "관련 문서를 찾지 못했습니다.", []
 
-    context = "\n\n".join(f"[문서 {r[0]}]\n{r[1]}" for r in rows)
+    context = "\n\n".join(f"[문서: {r[3]}, 조각 {r[0]}]\n{r[1]}" for r in rows)
     response = client.messages.create(
         model="claude-haiku-5-5",
         max_tokens=1000,
@@ -60,5 +60,5 @@ if __name__ == "__main__":
     text, rows = answer(question)
     print(f"질문: {question}\n")
     print(f"답변: {text}\n")
-    for chunk_index, _, score in rows:
-        print(f"근거: chunk {chunk_index} (점수 {score:.4f})")
+    for chunk_index, _, score, source in rows:
+        print(f"근거: {source} / chunk {chunk_index} (점수 {score:.4f})")

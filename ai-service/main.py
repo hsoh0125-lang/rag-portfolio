@@ -31,7 +31,7 @@ def ask(request: AskRequest):
         raise HTTPException(status_code=503, detail="검색 DB에 연결하지 못했어요")
 
     sources = [
-        {"chunk_index": r[0], "score": round(float(r[2]), 4), "content": r[1]}
+        {"source": r[3], "chunk_index": r[0], "score": round(float(r[2]), 4), "content": r[1]}
         for r in rows
     ]
     return {"answer": text, "sources": sources}
