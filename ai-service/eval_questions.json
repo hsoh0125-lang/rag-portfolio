@@ -1,0 +1,20 @@
+[
+  {"q": "송하인은 누구야?", "doc": ".pdf", "gold": "HANSOL AGRI TRADING", "lang": "ko"},
+  {"q": "Who is the shipper?", "doc": ".pdf", "gold": "HANSOL AGRI TRADING", "lang": "en"},
+  {"q": "수하인은 누구야?", "doc": ".pdf", "gold": "ABC FOOD IMPORT", "lang": "ko"},
+  {"q": "Who is the consignee?", "doc": ".pdf", "gold": "ABC FOOD IMPORT", "lang": "en"},
+  {"q": "화물은 뭐야?", "doc": ".pdf", "gold": "KOREAN MILLED RICE", "lang": "ko"},
+  {"q": "What is the cargo?", "doc": ".pdf", "gold": "KOREAN MILLED RICE", "lang": "en"},
+  {"q": "순중량은 얼마야?", "doc": ".pdf", "gold": "N.W : 10,000", "lang": "ko"},
+  {"q": "What is the net weight?", "doc": ".pdf", "gold": "N.W : 10,000", "lang": "en"},
+  {"q": "B/L 번호는?", "doc": ".pdf", "gold": "HSR-BL-26001", "lang": "ko"},
+  {"q": "컨테이너 번호는?", "doc": ".pdf", "gold": "TGHU1234567", "lang": "ko"},
+  {"q": "운임은 누가 내?", "doc": ".pdf", "gold": "FREIGHT COLLECT", "lang": "ko"},
+  {"q": "원본 B/L은 몇 부야?", "doc": ".pdf", "gold": "THREE / 3", "lang": "ko"},
+  {"q": "RAG는 어떤 방식이야?", "doc": "sample.txt", "gold": "검색 증강 생성", "lang": "ko"},
+  {"q": "chunk가 너무 크면 어떻게 돼?", "doc": "sample.txt", "gold": "조각이 너무 크면", "lang": "ko"},
+  {"q": "Docker Compose는 뭐에 써?", "doc": "docker.txt", "gold": "Docker Compose를 사용하면", "lang": "ko"},
+  {"q": "이미지와 컨테이너는 뭐가 달라?", "doc": "docker.txt", "gold": "설계도", "lang": "ko"},
+  {"q": "오늘 저녁 메뉴 추천해줘", "doc": null, "gold": null, "lang": "ko"},
+  {"q": "What is the weather today?", "doc": null, "gold": null, "lang": "en"}
+]
