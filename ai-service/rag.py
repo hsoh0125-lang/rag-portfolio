@@ -18,7 +18,7 @@ client = anthropic.Anthropic()
 def retrieve(question):
     query_vec = model.encode(f"query: {question}", normalize_embeddings=True)
     with psycopg.connect(
-        host="localhost",
+        host=os.environ.get("DB_HOST", "localhost"),
         port=5432,
         dbname="postgres",
         user=os.environ["DB_USER"],

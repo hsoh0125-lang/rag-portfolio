@@ -13,6 +13,20 @@ services:
       timeout: 3s
       retries: 10
 
+  ai-service:
+    build: ./ai-service
+    env_file:
+      - ./ai-service/.env
+    environment:
+      DB_HOST: db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      db:
+        condition: service_healthy
+
   backend:
     build: ./backend
     environment:
@@ -20,11 +34,15 @@ services:
       DB_URL: jdbc:postgresql://db:5432/postgres
       DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD}
+      AI_SERVICE_URL: http://ai-service:8000
     ports:
       - "127.0.0.1:8080:8080"
     depends_on:
       db:
         condition: service_healthy
+      ai-service:
+        condition: service_started
 
 volumes:
   pgdata:
+  hf_cache:

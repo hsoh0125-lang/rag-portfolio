@@ -15,7 +15,7 @@ def ingest_text(source, text, chunk_size=200, overlap=40):
     )
 
     with psycopg.connect(
-        host="localhost",
+        host=os.environ.get("DB_HOST", "localhost"),
         port=5432,
         dbname="postgres",
         user=os.environ["DB_USER"],
