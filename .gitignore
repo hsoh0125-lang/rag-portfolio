@@ -10,3 +10,7 @@ __pycache__/
 .venv/
 target/
 .idea/
+
+# frontend
+node_modules/
+dist/
