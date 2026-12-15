@@ -1,5 +1,6 @@
 package com.example.backend.common;
 
+import com.example.backend.ask.AiRequestRejectedException;
 import com.example.backend.ask.AiServiceException;
 import com.example.backend.document.DocumentNotFoundException;
 import java.util.stream.Collectors;
@@ -9,6 +10,8 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -30,6 +33,21 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException e) {
         return build(HttpStatus.BAD_REQUEST,
                 "요청 내용을 읽을 수 없습니다. JSON 형식과 값을 확인하세요.");
+    }
+
+    @ExceptionHandler(AiRequestRejectedException.class)
+    public ResponseEntity<ErrorResponse> handleAiRejected(AiRequestRejectedException e) {
+        return build(e.getStatus(), e.getMessage());
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleTooLarge(MaxUploadSizeExceededException e) {
+        return build(HttpStatus.PAYLOAD_TOO_LARGE, "파일이 너무 커요 (최대 10MB)");
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    public ResponseEntity<ErrorResponse> handleMissingPart(MissingServletRequestPartException e) {
+        return build(HttpStatus.BAD_REQUEST, "'file' 이름으로 PDF 파일을 보내 주세요.");
     }
 
     @ExceptionHandler(AiServiceException.class)
