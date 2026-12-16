@@ -45,13 +45,14 @@ def answer(question):
         max_tokens=1000,
         system=(
             "아래 [문서] 내용만 근거로 한국어로 답하세요. "
-            "문서에 없는 내용은 추측하지 말고 '문서에서 찾을 수 없습니다'라고 말하세요."
+            "문서에 없는 내용은 추측하지 말고 '문서에서 찾을 수 없습니다'라고 말하세요. 글자를 굵게 하는 별표(**)는 쓰지 마세요."
         ),
         messages=[
             {"role": "user", "content": f"[문서]\n{context}\n\n[질문]\n{question}"}
         ],
     )
     text = "".join(b.text for b in response.content if b.type == "text")
+    text = text.replace("**", "")
     return text, rows
 
 

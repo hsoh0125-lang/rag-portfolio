@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import UploadForm from './UploadForm'
+import ReactMarkdown from 'react-markdown'
 
 function App() {
   const [question, setQuestion] = useState('')
@@ -53,7 +54,9 @@ function App() {
       {result && (
         <section>
           <h2>답변</h2>
-          <p className="answer">{result.answer}</p>
+          <div className="answer">
+            <ReactMarkdown>{result.answer}</ReactMarkdown>
+          </div>
           <h3>근거</h3>
           {result.sources.length === 0 ? (
             <p>근거로 쓴 문서가 없습니다.</p>
