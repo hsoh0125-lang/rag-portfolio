@@ -8,3 +8,6 @@ button:disabled { background: #9aa5d6; cursor: default; }
 ul { padding-left: 0; list-style: none; }
 li { margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid #e1e4e8; border-radius: 6px; }
 .snippet { margin: 8px 0 0; color: #57606a; font-size: 14px; }
+.upload { margin-bottom: 32px; }
+.hint { margin: 8px 0 0; color: #57606a; font-size: 13px; }
+.success { margin-top: 12px; padding: 10px 12px; background: #d3f9d8; color: #2b8a3e; border-radius: 6px; }

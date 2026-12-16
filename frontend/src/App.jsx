@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import UploadForm from './UploadForm'
 
 function App() {
   const [question, setQuestion] = useState('')
@@ -35,6 +36,8 @@ function App() {
   return (
     <main className="container">
       <h1>문서 질의응답</h1>
+      <UploadForm />
+      <h2>질문하기</h2>
       <form onSubmit={handleSubmit}>
         <input
           value={question}
