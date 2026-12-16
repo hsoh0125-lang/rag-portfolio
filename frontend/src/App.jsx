@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import './App.css'
 import UploadForm from './UploadForm'
+import SourceList from './SourceList'
 import ReactMarkdown from 'react-markdown'
 
 function App() {
+  const [refreshKey, setRefreshKey] = useState(0)
   const [question, setQuestion] = useState('')
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
@@ -37,7 +39,8 @@ function App() {
   return (
     <main className="container">
       <h1>문서 질의응답</h1>
-      <UploadForm />
+      <UploadForm onUploaded={() => setRefreshKey((k) => k + 1)} />
+      <SourceList refreshKey={refreshKey} />
       <h2>질문하기</h2>
       <form onSubmit={handleSubmit}>
         <input

@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from pypdf import PdfReader
 
 from rag import answer
-from ingest import ingest_text
+from ingest import ingest_text, list_sources
 
 app = FastAPI()
 
@@ -92,3 +92,12 @@ def ingest_pdf(file: UploadFile = File(...)):
         raise HTTPException(status_code=503, detail="DB에 저장하지 못했어요")
 
     return {"source": filename, "pages": len(reader.pages), "chunks": count}
+
+
+@app.get("/sources")
+def sources():
+    try:
+        return list_sources()
+    except psycopg.Error as e:
+        print("DB 오류:", type(e).__name__)
+        raise HTTPException(status_code=503, detail="DB에서 목록을 가져오지 못했어요")

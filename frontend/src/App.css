@@ -11,3 +11,7 @@ li { margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid #e1
 .upload { margin-bottom: 32px; }
 .hint { margin: 8px 0 0; color: #57606a; font-size: 13px; }
 .success { margin-top: 12px; padding: 10px 12px; background: #d3f9d8; color: #2b8a3e; border-radius: 6px; }
+.sources { margin-bottom: 32px; }
+.sources h3 { margin: 16px 0 8px; }
+.sources li { display: flex; justify-content: space-between; margin-bottom: 6px; padding: 8px 12px; }
+.count { color: #57606a; }

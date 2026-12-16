@@ -31,3 +31,18 @@ def ingest_text(source, text, chunk_size=200, overlap=40):
             )
 
     return len(chunks)
+
+
+def list_sources():
+    with psycopg.connect(
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=5432,
+        dbname="postgres",
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+    ) as conn:
+        rows = conn.execute(
+            "SELECT source, count(*) FROM document_chunks "
+            "GROUP BY source ORDER BY source"
+        ).fetchall()
+    return [{"source": r[0], "chunks": r[1]} for r in rows]

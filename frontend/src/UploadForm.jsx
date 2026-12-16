@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function UploadForm() {
+function UploadForm({ onUploaded }) {
   const [file, setFile] = useState(null)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -24,6 +24,7 @@ function UploadForm() {
         setError(data.message || '업로드에 실패했습니다.')
       } else {
         setMessage(`${data.source} 저장 완료 (${data.pages}쪽, ${data.chunks}조각)`)
+        if (onUploaded) onUploaded()
       }
     } catch {
       setError('서버에 연결할 수 없습니다.')

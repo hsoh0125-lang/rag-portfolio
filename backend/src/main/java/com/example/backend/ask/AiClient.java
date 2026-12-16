@@ -1,7 +1,9 @@
 package com.example.backend.ask;
 
 import com.example.backend.ingest.IngestResponse;
+import com.example.backend.ingest.SourceInfo;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -13,6 +15,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.util.List;
 import java.util.Map;
 
 @Component
@@ -70,6 +73,21 @@ public class AiClient {
                         status != null ? status : HttpStatus.BAD_REQUEST, detailOf(e));
             }
             throw new AiServiceException("AI 서비스 호출에 실패했습니다.", e);
+        } catch (RestClientException e) {
+            throw new AiServiceException("AI 서비스 호출에 실패했습니다.", e);
+        }
+    }
+
+    public List<SourceInfo> sources() {
+        try {
+            List<SourceInfo> response = restClient.get()
+                    .uri("/sources")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<SourceInfo>>() {});
+            if (response == null) {
+                throw new AiServiceException("AI 서비스가 빈 응답을 보냈습니다.", null);
+            }
+            return response;
         } catch (RestClientException e) {
             throw new AiServiceException("AI 서비스 호출에 실패했습니다.", e);
         }
