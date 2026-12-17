@@ -2,6 +2,16 @@
 
 PDF나 텍스트 문서를 올리면, 질문과 관련된 부분을 먼저 찾아서 그 내용을 근거로 답하고 출처를 함께 보여 주는 서비스입니다. (RAG: Retrieval-Augmented Generation)
 
+## 실행 화면
+
+**질문과 답변, 출처**
+
+![질문과 답변](docs/images/qa-answer.png)
+
+**PDF 올리기와 문서 목록**
+
+![문서 올리기와 목록](docs/images/upload-list.png)
+
 ## 주요 기능
 
 - **문서 올리기**: PDF를 올리면 글자를 뽑아 200자 단위로 나누고, 의미를 숫자(벡터)로 바꿔 DB에 저장합니다.
